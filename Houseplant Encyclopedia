@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(PlantEncyclopediaApp());
+
+class PlantEncyclopediaApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Houseplant Encyclopedia',
+      theme: ThemeData(
+        primarySwatch: Colors.green,
+      ),
+      home: PlantListScreen(),
+    );
+  }
+}
+
+class Plant {
+  final String name;
+  final String scientificName;
+  final String careTips;
+  final String imageUrl;
+
+  Plant({
+    required this.name,
+    required this.scientificName,
+    required this.careTips,
+    required this.imageUrl,
+  });
+}
+
+class PlantListScreen extends StatelessWidget {
+  final List<Plant> plants = [
+    Plant(
+      name: 'Snake Plant',
+      scientificName: 'Sansevieria trifasciata',
+      careTips:
+          'Water every 2-6 weeks, allow soil to dry between waterings. Prefers indirect sunlight.',
+      imageUrl:
+          'https://images.unsplash.com/photo-1605432718870-6ffe9e37be2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    ),
+    Plant(
+      name: 'Spider Plant',
+      scientificName: 'Chlorophytum comosum',
+      careTips:
+          'Water weekly, keep soil slightly moist. Prefers bright, indirect light.',
+      imageUrl:
+          'https://images.unsplash.com/photo-1569285434188-5ab400e0c46d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    ),
+    Plant(
+      name: 'Peace Lily',
+      scientificName: 'Spathiphyllum',
+      careTips:
+          'Keep soil moist, water weekly. Prefers low to medium light. Helps improve air quality.',
+      imageUrl:
+          'https://images.unsplash.com/photo-1604915959585-f2cc0ac9a763?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Houseplant Encyclopedia'),
+      ),
+      body: ListView.builder(
+        itemCount: plants.length,
+        itemBuilder: (context, index) {
+          final plant = plants[index];
+          return ListTile(
+            leading: Image.network(
+              plant.imageUrl,
+              width: 50,
+              height: 50,
+              fit: BoxFit.cover,
+            ),
+            title: Text(plant.name),
+            subtitle: Text(plant.scientificName),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => PlantDetailScreen(plant: plant),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class PlantDetailScreen extends StatelessWidget {
+  final Plant plant;
+
+  const PlantDetailScreen({Key? key, required this.plant}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(plant.name),
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.network(
+              plant.imageUrl,
+              width: double.infinity,
+              height: 200,
+              fit: BoxFit.cover,
+            ),
+            SizedBox(height: 16.0),
+            Text(
+              'Scientific Name: ${plant.scientificName}',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 12),
+            Text(
+              'Care Tips:',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              plant.careTips,
+              style: TextStyle(fontSize: 14),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
